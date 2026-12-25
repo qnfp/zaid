@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaid — videos from a prompt</title>
+<meta name="description" content="Zaid makes motion design, launch films and short 3D stories. Watch the work.">
+<link rel="canonical" href="https://zaid.wtf/">
+<meta property="og:title" content="Zaid. Videos from a prompt."><meta property="og:description" content="Motion design, launch films and short 3D stories. Open for hire.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zaid.wtf/"><meta property="og:image" content="https://zaid.wtf/showreel.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<meta name="claude:search" content="A dark motion design portfolio site with two views: a home page with a hero, a 26 second showreel that plays at the top, three picked videos, what gets made and a short process, and an All work page with every video in a filterable grid that opens in a full player. Dots in the background bend around the mouse and headlines lean away from it. Contact by email or Discord. Like a motion designer's showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark on purpose: it is a showreel, and video reads best on a dark screen. Red comes from the Creatorly brand and is kept for the cursor and the contact line. */
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f1ee;--mute:#8b8a86;--acc:#ff2d4b;--line:#232325}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-stretch:112%;font-weight:800;line-height:.98;margin:0;letter-spacing:-.03em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;border:0;border-radius:6px;padding:12px 20px;font:600 17px "Instrument Sans",sans-serif;min-height:48px}.btn:hover,.btn:focus-visible{background:#e0203d;outline:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){body.fx,body.fx a,body.fx button,body.fx video{cursor:none}}
+.lean .wd{display:inline-block;white-space:nowrap}.lean .ch{display:inline-block;transform-origin:50% 90%;will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<style>
+#dot,#ring{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:50%;display:none}
+#dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--acc)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(255,255,255,.5);align-items:center;justify-content:center;font:600 12px "Instrument Sans",sans-serif;color:#fff;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+#ring.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--acc);border-color:var(--acc)}
+#ring span{opacity:0;transition:opacity .2s}#ring.big span{opacity:1}
+body.fx #dot{display:block}body.fx #ring{display:flex}
+</style>
+<div id="dot"></div><div id="ring"><span id="ringT">Sound</span></div>
+
+<main>
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px 0;mix-blend-mode:difference}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav b{font:800 19px Archivo,sans-serif;font-stretch:112%}
+nav div{display:flex;gap:24px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:15px}
+nav a.logo{display:inline-flex;align-items:center;min-height:32px}nav a.hire{border:1px solid #fff;border-radius:6px;padding:6px 12px;margin-top:-7px}
+.hero{padding:104px 0 64px}
+.stagebox{display:grid;grid-template-columns:min(100% - 270px,(100svh - 300px)*16/9) minmax(230px,1fr);gap:34px;align-items:end;margin-top:30px}
+.stagebox .media{margin:0;min-width:0}
+.hero h1{font-size:clamp(34px,4.9vw,72px);will-change:transform}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hero p{color:var(--mute);max-width:42ch;margin:0 0 26px;font-size:17px}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:18px;max-width:60ch}.open b{flex-basis:100%;font-size:22px}.open b{color:var(--ink)}.open a{background:var(--acc);color:#fff;text-decoration:none;border-radius:6px;padding:10px 18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}.open a:hover,.open a:focus-visible{background:#e0203d;outline:none}.open a.gh{background:none;border:1px solid var(--mute)}.open a.gh:hover,.open a.gh:focus-visible{background:none;border-color:var(--ink)}
+</style>
+<nav><div class="wrap"><a href="#home" class="logo"><b>Zaid</b></a><div><a href="#work">All work</a><a href="#how">Process</a><a href="#contact" class="hire">Open for hire</a></div></div></nav>
+<div id="home">
+<header class="hero"><div class="wrap">
+ <h1 id="title"><span class="w"><span style="animation-delay:.05s">Motion</span></span> <span class="w"><span style="animation-delay:.12s">design</span></span> <span class="w"><span style="animation-delay:.2s">and</span></span> <span class="w"><span style="animation-delay:.27s">ads,</span></span> <br><span class="w"><span style="animation-delay:.34s">made</span></span> <span class="w"><span style="animation-delay:.42s">from</span></span> <span class="w"><span style="animation-delay:.49s">a</span></span> <span class="w"><span style="animation-delay:.56s">prompt.</span></span></h1>
+ <div class="stagebox" id="reel">
+  <div class="media"><video src="showreel.mp4" poster="showreel.jpg" muted loop playsinline autoplay preload="auto" aria-label="Zaid's showreel: Nobody filmed this"></video><button class="snd" type="button">Play with sound</button></div>
+  <div><p class="rv">I show Claude a video that works. It takes the style apart and rebuilds it as a new film, every frame drawn in code.</p><div class="open rv"><b>Open for hire.</b> Ads, launch films and motion design for brands and creators. <a href="#work"><span>See all <span class="cnt"></span> videos</span></a><a href="#contact" class="gh">Hire me</a></div></div>
+ </div>
+</div></header>
+
+<style>
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0}
+.marq div{display:flex;width:max-content;will-change:transform}
+.marq span{font:800 clamp(26px,4vw,52px) Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em;padding-right:36px;white-space:nowrap;color:var(--mute)}
+.marq span b{color:var(--ink);font-weight:800}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.pick{padding:100px 0 40px}
+.pick h2,.make h2{font-size:clamp(34px,5.4vw,72px);max-width:14ch}
+.media{position:relative;border-radius:10px;overflow:hidden;transform-origin:center;will-change:transform;background:#000;cursor:pointer;margin-top:44px;aspect-ratio:16/9}
+.media video{display:block;width:100%;height:100%;object-fit:cover}
+.media .snd{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:6px;padding:9px 14px;font:500 14px "Instrument Sans",sans-serif;min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px;margin-top:44px}
+.card{display:block;width:100%;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;text-decoration:none}
+.th{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000 center/cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.th i{position:absolute;inset:-30px;background:center/cover;filter:blur(22px) brightness(.45)}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th.tall img,.th.tall video{object-fit:contain}
+.th video{opacity:0;transition:opacity .3s}.th.on video{opacity:1}
+.th em{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);border-radius:5px;padding:3px 9px;font:500 13px "Instrument Sans",sans-serif;color:#fff}
+.card:hover .th,.card:focus-visible .th{transform:scale(1.02)}
+.card h3{font-size:clamp(21px,2.1vw,28px);line-height:1.08;margin:18px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.pick{padding:90px 0 110px}
+.allb{display:flex;align-items:center;gap:26px;margin-top:64px;padding:26px 30px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.025);transition:border-color .3s}
+.allb:hover,.allb:focus-visible{border-color:var(--acc)}
+.allb .st{display:flex;flex:none}.allb .st img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:2px solid var(--bg);margin-left:-44px;transition:margin .4s cubic-bezier(.2,.7,.2,1)}.allb .st img:first-child{margin-left:0}
+.allb:hover .st img:not(:first-child){margin-left:-24px}
+.allb strong{font:800 clamp(22px,3vw,38px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em;flex:1}
+.allb .btn{flex:none}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.allb{flex-wrap:wrap;gap:20px}.allb strong{flex-basis:60%}}
+@media(max-width:600px){.hero h1 br{display:none}}
+.stagebox .snd{left:auto;right:14px;bottom:auto;top:14px;background:var(--acc);font-weight:600}
+@media(max-width:600px){.stagebox .snd{top:8px;right:8px;padding:6px 11px}}
+@media(max-width:960px){.stagebox{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:24px}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.pick{padding-top:70px}.allb{padding:22px}.allb .st img{width:84px}.allb strong{flex-basis:100%}.allb .btn{width:100%;justify-content:center}}
+</style>
+
+<section class="pick"><div class="wrap">
+ <h2 class="rv">Start with these.</h2>
+ <div class="cards" id="picks"></div>
+ <a class="allb rv" href="#work"><span class="st" id="stack"></span><strong>There are <span class="cnt"></span> videos on the work page.</strong><span class="btn">See all work</span></a>
+</div></section>
+
+<style>
+.make{padding:110px 0;border-top:1px solid var(--line)}
+.make ul{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--line)}
+.make li a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:8px 30px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.make h3{font-size:clamp(24px,3vw,38px)}.make p{margin:0;color:var(--mute)}.make u{color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--acc);text-decoration-thickness:2px;white-space:nowrap}
+@media(max-width:820px){.make li a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="make"><div class="wrap">
+ <h2 class="rv">What I can make for you.</h2>
+ <ul id="makes"></ul>
+</div></section>
+
+<style>
+.how{padding:110px 0 120px;border-top:1px solid var(--line)}
+.how .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}
+.how h2{font-size:clamp(34px,5vw,64px);position:sticky;top:110px;align-self:start}
+.how ol{list-style:none;margin:0;padding:0}
+.how li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:30px 0;border-bottom:1px solid var(--line);opacity:.35;transition:opacity .5s}
+.how li.on{opacity:1}
+.how li.secret .vault{position:relative;overflow:hidden;border-radius:8px;padding:6px 10px 10px;margin:-6px -10px -10px;background:rgba(255,255,255,.03)}
+.how li.secret h3,.how li.secret p{filter:blur(7px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.how li.secret .vault::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,45,75,.22) 48%,rgba(255,255,255,.12) 50%,transparent 68%);background-size:250% 100%;animation:sweep 2.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-130% 0}}
+.how li.secret .lk{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink);z-index:1}
+.how li.secret .lk svg{color:var(--acc)}
+.how li b{font:800 22px Archivo,sans-serif;font-stretch:112%;color:var(--mute)}
+.how li h3{font-size:26px;margin-bottom:8px}
+.how li p{margin:0;color:var(--mute);max-width:46ch}
+@media(max-width:820px){.how .grid{grid-template-columns:minmax(0,1fr);gap:20px}.how h2{position:static}}
+</style>
+<section class="how" id="how"><div class="wrap"><div class="grid">
+ <h2>How a video gets made.</h2>
+ <ol id="steps"></ol>
+</div></div></section>
+</div>
+
+<style>
+.page{padding:150px 0 90px;min-height:100svh}
+.page h1{font-size:clamp(44px,8vw,112px)}
+.page .back{color:var(--mute);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}.page .back:hover{color:var(--ink)}
+.page .note{color:var(--mute);max-width:52ch;margin:18px 0 0;font-size:19px}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.flt button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 16px;min-height:44px;font:500 16px "Instrument Sans",sans-serif}
+.flt button:hover{border-color:var(--ink)}.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.page .cards{gap:46px 24px}
+@media(min-width:901px){.page .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="page" id="workpage" hidden><div class="wrap">
+ <a class="back" href="#home">Back to home</a>
+ <h1 id="wtitle">All work</h1>
+ <p class="note">Pick a video to play it with sound. Brand videos marked fan concept or spec ad were made to show what I can do, not ordered by the brand.</p>
+ <div class="flt" id="flt"></div>
+ <div class="cards" id="grid"></div>
+</div></section>
+
+<style>
+.end{padding:130px 0 50px;border-top:1px solid var(--line)}
+.end .lb2{color:var(--acc);font-weight:600;margin:0 0 18px;font-size:17px}
+.end h2{font-size:clamp(44px,8.4vw,120px);max-width:14ch}
+.end>.wrap>p{color:var(--mute);margin:26px 0 56px;max-width:44ch;font-size:19px}
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.ct>div{padding:26px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
+.ct .lb{display:block;color:var(--mute);font-size:15px;margin-bottom:6px}
+.ct strong{display:block;font:800 clamp(18px,4.9vw,56px) Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ct a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--acc)}
+.ct .bt{display:flex;gap:10px;flex-wrap:wrap}.ct a.op{display:inline-flex;align-items:center;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:10px 16px;font:600 15px "Instrument Sans",sans-serif;min-height:44px}.ct a.op:hover,.ct a.op:focus-visible{background:#e0203d;outline:none}
+.ct button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 16px;font:500 15px "Instrument Sans",sans-serif;min-height:44px}
+.ct button:hover,.ct button:focus-visible{border-color:var(--ink);outline:none}
+.fin{display:flex;justify-content:space-between;margin-top:90px;font-size:14px;color:var(--mute)}
+
+</style>
+<section class="end" id="contact"><div class="wrap">
+ <p class="rv lb2">Open for hire</p>
+ <h2 class="rv">Give me an idea. I'll give you the whole video.</h2>
+ <p class="rv">Script, motion, sound and the final file, ready to post.</p>
+ <div class="ct rv">
+  <div><div><span class="lb">Email</span><strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zaidbusiness.up@gmail.com" target="_blank" rel="noopener">zaidbusiness.up@gmail.com</a></strong></div><div class="bt"><a class="op" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zaidbusiness.up@gmail.com" target="_blank" rel="noopener">Write email</a><button type="button" data-copy="zaidbusiness.up@gmail.com">Copy</button></div></div>
+  <div><div><span class="lb">Discord</span><strong><a href="https://discord.com/users/1552038413610393630" target="_blank" rel="noopener">troad.</a></strong></div><div class="bt"><a class="op" href="https://discord.com/users/1552038413610393630" target="_blank" rel="noopener">Open profile</a><button type="button" data-copy="troad.">Copy</button></div></div>
+ </div>
+ <div class="fin"><span>Zaid</span><span>© 2026</span></div>
+</div></section>
+</main>
+
+<style>
+#pl{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;background:#111113;color:var(--ink);padding:0;overflow:auto}
+#pl::backdrop{background:rgba(0,0,0,.86)}
+body.fx #pl,body.fx #pl *{cursor:auto}body.fx #pl button,body.fx #pl a{cursor:pointer}
+#pl video{display:block;width:100%;max-height:66dvh;background:#000}
+#pl .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;padding:24px 28px 28px}
+#pl h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}#pl p{margin:0;color:var(--mute);max-width:56ch}
+#pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:15px;align-self:start}#pl dt{color:var(--mute)}#pl dd{margin:0}
+#pl .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#pl .row button{background:none;border:1px solid #3a3a3d;color:var(--ink);border-radius:6px;padding:10px 16px;min-height:44px;font:500 16px "Instrument Sans",sans-serif}#pl .row button:hover{border-color:var(--ink)}
+#pl .row .btn{min-height:44px;padding:10px 16px;font-size:16px;margin-left:auto}
+@media(max-width:700px){#pl .in{grid-template-columns:minmax(0,1fr);padding:20px}#pl video{max-height:56dvh}#pl .row .btn{margin-left:0}}
+</style>
+<dialog id="pl" aria-labelledby="plT"><video id="plV" controls playsinline></video><div class="in"><div><h2 id="plT"></h2><p id="plD"></p></div><dl id="plK"></dl><div class="row"><button type="button" id="plP">Previous</button><button type="button" id="plN">Next</button><button type="button" id="plX">Close</button><a class="btn" href="#contact" id="plH">I want one like this</a></div></div></dialog>
+
+<script>
+{
+const films=[
+ {id:'nobody-filmed-this',c:'promo motion',src:'showreel.mp4',poster:'showreel.jpg',t:'Nobody filmed this',d:'My showreel. It starts with a sentence, someone hits enter, and the whole wall of videos comes to life.',s:'26 s',k:[['Type','Showreel'],['Made for','Zaid'],['Built in','3D, code'],['Format','16:9, 26 s']]},
+ {id:'day-365',c:'promo story',src:'snail.mp4',poster:'snail.jpg',t:'Duolingo promotion: Day 365',d:'A tiny snail races a giant rocket. The rocket is faster. The snail shows up every day.',s:'29 s',k:[['Type','3D comedy promotion'],['Brand','Duolingo, fan concept, not official'],['Built in','3D, code, AI voices'],['Format','16:9, 29 s']]},
+ {id:'eiffel-tower',c:'story',src:'eiffel.mp4',poster:'eiffel.jpg',tall:1,t:'The man who sold the Eiffel Tower',d:'Paris, 1925. A man in a good suit sells a tower that is not his. Then he goes back and tries it again. A true story.',s:'63 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 63 s']]},
+ {id:'sleep-is-dead',c:'motion',src:'sleep.mp4',poster:'sleep.jpg',t:'Sleep is dead',d:'3:47 AM. An alarm clock robot falls through giant letters, past sheep, eyes and a chrome moon.',s:'26 s',k:[['Type','Motion design'],['Built in','3D, code'],['Format','16:9, 26 s']]},
+ {id:'soldier-bear',c:'story',src:'bear.mp4',poster:'bear.jpg',tall:1,t:'Wojtek the soldier bear',d:'1942. The Polish army gets a new soldier. He is hungry, he is hairy, and he is a bear. A true story.',s:'67 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 67 s']]},
+ {id:'do-not-press-e',c:'story',src:'presse.mp4',poster:'presse.jpg',tall:1,t:'Do not press E',d:'Every game has one door that nobody opens. This kid opens it.',s:'28 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 28 s']]},
+ {id:'rent-a-pineapple',c:'story',src:'pine.mp4',poster:'pine.jpg',tall:1,t:'The pineapple you could rent',d:'In the 1700s the coolest person at the party had a pineapple. Not to eat. Just to hold. A true story.',s:'65 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 65 s']]},
+ {id:'free-admin',c:'story',src:'admin.mp4',poster:'admin.jpg',tall:1,t:'Free admin',d:'A kid gets admin powers at school and types one zero too many.',s:'27 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 27 s']]},
+ {id:'worst-marathon',c:'story',src:'marathon.mp4',poster:'marathon.jpg',tall:1,t:'The worst marathon ever',d:'St. Louis, 1904. Wild dogs, rotten apples, a car and rat poison. One Olympic race, and almost all of it is true.',s:'61 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 61 s']]},
+ {id:'lag',c:'story',src:'lag.mp4',poster:'lag.jpg',tall:1,t:'Lag',d:'He wakes up with lag, in real life. Everybody is normal. He is three seconds behind.',s:'29 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 29 s']]},
+ {id:'dancing-plague',c:'story',src:'dance.mp4',poster:'dance.jpg',tall:1,t:'The dancing plague',d:'Strasbourg, 1518. One woman starts to dance and cannot stop. Then hundreds of people join in. A true story.',s:'56 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 56 s']]},
+ {id:'the-last-level',c:'story',src:'level.mp4',poster:'level.jpg',tall:1,t:'The last level',d:'He beats the hardest game in the world. Then the game says: player two, your turn.',s:'29 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 29 s']]},
+ {id:'grandma-rank-1',c:'story',src:'gran.mp4',poster:'gran.jpg',tall:1,t:'Grandma is rank #1',d:'Somebody beats him every night at eight o’clock. The signal is coming from inside his house.',s:'24 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 24 s']]},
+ {id:'unpaused',c:'story',src:'unpaused.mp4',poster:'unpaused.jpg',tall:1,t:'Unpaused',d:'A button that stops the whole world, in the middle of a math test. Then he hears a pencil.',s:'26 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 26 s']]},
+ {id:'floor-is-homework',c:'story',src:'hwork.mp4',poster:'hwork.jpg',tall:1,t:'The floor is homework',d:'The teacher was not joking. One step on the floor and you become a math question.',s:'24 s',k:[['Type','3D story short, blocky style'],['Built in','3D, code, AI voice'],['Format','9:16, 24 s']]},
+ {id:'emu-war',c:'story',src:'emu.mp4',poster:'emu.jpg',tall:1,t:'The army that fought birds',d:'1932. Australia sends the army against 20,000 emus. A true story, with a few jokes added.',s:'70 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 70 s']]},
+ {id:'christmas-truce',c:'story',src:'truce.mp4',poster:'truce.jpg',tall:1,t:'The Christmas Truce',d:'Christmas 1914. Two armies in the mud stop shooting, start singing, and somebody brings a football. A true story.',s:'66 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 66 s']]},
+ {id:'meet-the-timeline',c:'promo motion',src:'timeline.mp4',poster:'timeline.jpg',t:'Creatorly promotion: Meet the Timeline',d:'It is 4 AM, the render fails, and the editing timeline turns into a monster that eats nights. A comic book ad with a twist at the end.',s:'28 s',k:[['Type','Promotion, comic style'],['Made for','Creatorly'],['Built in','Code'],['Format','16:9, 28 s']]},
+ {id:'look-back',c:'motion story',src:'lookback.mp4',poster:'lookback.jpg',tall:1,t:'Look back',d:'From the Big Bang to a human eye in 16 seconds, with a year counter. The end joins the start, so it loops forever.',s:'16 s loop',k:[['Type','Motion design, seamless loop'],['Built in','Code'],['Format','9:16, 16 s']]},
+ {id:'type-the-shot',c:'promo motion',src:'typeshot.mp4',poster:'typeshot.jpg',t:'Higgsfield promotion: Type the shot',d:'You have a shot in your head. It needs a crane, a helicopter and 200 people, and you have $0. So you type it, and the picture sharpens with every camera move.',s:'21 s',k:[['Type','Promotion, motion design'],['Brand','Higgsfield, fan concept, not official'],['Built in','3D, code'],['Format','16:9, 21 s']]},
+ {id:'lost-and-found',c:'story',src:'lost.mp4',poster:'lost.jpg',t:'Lost & Found',d:'A small boy walks into a lost-and-found office at night and says he lost his dad. The old clerk goes looking. Watch it to the very end.',s:'3 min 21 s',k:[['Type','3D short film with dialogue'],['Built in','3D, code, AI voices'],['Format','Widescreen, 3 min 21 s']]},
+ {id:'typos-welcome',c:'promo motion',src:'typos.mp4',poster:'typos.jpg',tall:1,t:'Claude promotion: Typos welcome',d:'Real prompts, typos and all, and the videos they turned into. The last thing it makes is this ad.',s:'24 s',k:[['Type','Promotion, motion design'],['Brand','Claude, fan concept, not official'],['Built in','Code'],['Format','9:16, 24 s']]},
+ {id:'make-it-move',c:'motion',src:'move.mp4',poster:'move.jpg',tall:1,t:'Make it move',d:'Every word acts out what it says. Squash squashes, bounce bounces, and one red dot runs the whole show.',s:'16 s',k:[['Type','Motion design, moving type'],['Built in','Code'],['Format','9:16, 16 s']]},
+ {id:'an-ant-sneezed',c:'story motion',src:'ant.mp4',poster:'ant.jpg',tall:1,t:'An ant sneezed',d:'One tiny sneeze tips a domino. Each one is 1.5 times bigger than the last, until they are taller than the city.',s:'19 s',k:[['Type','3D short'],['Built in','3D, code'],['Format','9:16, 19 s']]},
+ {id:'floor-1',c:'story',src:'floor1.mp4',poster:'floor1.jpg',t:'Floor 1',d:'A quiet morning in a world made of blocks, until a black tower tears out of the ground and stands up. Original world, hero and monsters.',s:'46 s',k:[['Type','3D game-style episode'],['Built in','3D, code, own block engine'],['Format','16:9, 46 s']]},
+ {id:'the-keeper',c:'story',src:'keeper.mp4',poster:'keeper.jpg',t:'The Keeper',d:'A small robot has kept a lighthouse alone for 4,015 nights. Tonight a ship is coming, and the light goes out. A silent film.',s:'58 s',k:[['Type','3D short film'],['Built in','3D, code'],['Format','Widescreen, 58 s']]},
+ {id:'red-plane',c:'motion',src:'plane.mp4',poster:'plane.jpg',tall:1,t:'Follow the red plane',d:'One shot, no cuts. A paper plane flies through 8 worlds hidden inside each other, and the last one leads back to the first.',s:'32 s',k:[['Type','Endless loop, motion design'],['Built in','3D, code'],['Format','9:16, 32 s']]},
+ {id:'higgsfield',c:'promo',src:'duck.mp4',poster:'duck.jpg',t:'Higgsfield promotion',d:'The most boring shot in the world, until someone starts typing. A rubber duck in a bathtub gets a storm, a monster and an explosion.',s:'29 s',k:[['Type','3D comedy promotion'],['Brand','Higgsfield, fan concept, not official'],['Built in','3D, code'],['Format','16:9, 29 s']]},
+ {id:'discord',c:'promo',src:'discord.mp4',poster:'discord.jpg',t:'Discord promotion',d:'One green dot starts as a full stop, wakes up four friends and ends as the last dot in the name. Original toy characters in a 3D world.',s:'26 s',k:[['Type','3D promotion'],['Brand','Discord, fan concept, not official'],['Built in','3D, code, AI voices'],['Format','16:9, 26 s']]},
+ {id:'roblox-style',c:'story',src:'remote.mp4',poster:'remote.jpg',tall:1,t:'Roblox animation style',d:'A kid finds a remote that pauses people. A blocky 3D story short that rewinds itself and loops back to the first frame.',s:'33 s',k:[['Type','3D story short'],['Built in','3D, code, AI voice'],['Format','9:16, 33 s']]},
+ {id:'youtube',c:'motion',src:'youtube.mp4',poster:'youtube.jpg',t:'YouTube motion design',d:'A toy robot falls through giant glass letters, cut like a product launch film.',s:'26 s',k:[['Type','Motion design'],['Built in','3D, code'],['Format','16:9, 26 s']]},
+ {id:'ricky-clips-style',c:'story',src:'petra.mp4',poster:'petra.jpg',tall:1,t:'Ricky Clips style',d:'A cartoon host walks Petra with a camel, inside a painted 3D world.',s:'20 s',k:[['Type','3D animation'],['Built in','3D, code'],['Format','9:16, 20 s']]},
+ {id:'fable',c:'promo motion',src:'fable.mp4',poster:'fable.jpg',t:'Fable 5.2 launch film',d:'The tortoise and the hare, retold as a launch film. A paper-cut forest and a narrated story, then the published benchmark numbers.',s:'32 s',k:[['Type','Launch film'],['Brand','Fable 5.2, fan concept, not official'],['Built in','3D, code, AI voice'],['Format','16:9, 32 s']]},
+ {id:'everygen-ads',c:'promo motion',src:'everygen2.mp4',poster:'everygen2.jpg',t:'Everygen promotion: Make AI ads',d:'Hook, actor, model, lip check, 4K, captions, export. Every step clicked through on the beat, with green slots for real footage.',s:'29 s',k:[['Type','App promotion'],['Brand','Everygen, spec ad'],['Built in','Claude Code'],['Format','16:9, 29 s']]},
+ {id:'everygen',c:'promo motion',src:'everygen.mp4',poster:'everygen.jpg',t:'Everygen promotion: The whole app',d:'A cursor clicks through the whole app on the beat. The green slots are left open for real footage.',s:'32 s',k:[['Type','App promotion'],['Brand','Everygen, spec ad'],['Built in','Code'],['Format','16:9, 32 s']]}
+];
+const cats=[['all','All'],['promo','Promotions'],['story','Story shorts'],['motion','Motion design']],$=i=>document.getElementById(i);
+const card=f=>`<a class="card" href="#${f.id}" data-c="${f.c}"><span class="th${f.tall?' tall':''}">${f.tall?`<i style="background-image:url(${f.poster})"></i>`:''}<img src="${f.poster}" alt="" loading="lazy"><video data-src="${f.src}" muted loop playsinline preload="none"></video><em>${f.s}</em></span><h3>${f.t}</h3><p>${f.k[0][1]}${f.k[1][0]=='Brand'?', '+(/spec/.test(f.k[1][1])?'spec ad':'fan concept'):''}</p></a>`;
+$('picks').innerHTML=films.slice(1,4).map(card).join('');$('grid').innerHTML=films.map(card).join('');
+$('stack').innerHTML=films.slice(4,8).map(f=>`<img src="${f.poster}" alt="" loading="lazy">`).join('');
+document.querySelectorAll('.cnt').forEach(e=>e.textContent=films.length);
+$('makes').innerHTML=[['Promotions','A short film that makes people get your product, and remember it.','promo'],['Story shorts','Characters, a hook and a loop, made for Reels, TikTok and Shorts.','story'],['Motion design','Type, interface and logo animation for launches and videos.','motion']].map(([a,b,c])=>`<li class="rv"><a href="#work" data-f="${c}"><h3>${a}</h3><p>${b}</p><u>See examples</u></a></li>`).join('');
+$('flt').innerHTML=cats.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k=='all'}">${n} ${k=='all'?films.length:films.filter(f=>f.c.includes(k)).length}</button>`).join('');
+const filter=k=>{$('flt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==k));$('grid').querySelectorAll('.card').forEach(c=>c.hidden=k!='all'&&!c.dataset.c.includes(k))};
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f)});
+$('makes').addEventListener('click',e=>{const a=e.target.closest('a');if(a)filter(a.dataset.f)});
+// two views and a player, all driven by the address: #home, #work, #how, #contact, or a video's own name
+const pl=$('pl'),plV=$('plV');let view='home',from='work',cur=0,remeasure=()=>{};
+const show=v=>{if(v==view)return false;view=v;$('home').hidden=v!='home';$('workpage').hidden=v!='work';document.querySelectorAll('.media video').forEach(x=>x.pause());remeasure();return true};
+const play=i=>{cur=(i+films.length)%films.length;const f=films[cur];plV.poster=f.poster;plV.src=f.src;$('plT').textContent=f.t;$('plD').textContent=f.d;$('plK').innerHTML=f.k.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');document.querySelectorAll('.media video').forEach(x=>{x.muted=true;x.pause()});if(!pl.open)pl.showModal();pl.scrollTop=0;plV.play().catch(()=>{})};
+const stop=()=>{plV.pause();plV.removeAttribute('src');plV.load();if(pl.open)pl.close()};
+const route=()=>{const h=location.hash.slice(1),i=films.findIndex(f=>f.id==h);if(i>=0){if(!pl.open&&view=='home'&&!route.used)show('work');route.used=1;from=view;play(i);return}
+ route.used=1;if(pl.open)stop();
+ if(h=='work'){if(show('work')){scrollTo({top:0,behavior:'instant'})}}
+ else if(h=='contact')$('contact').scrollIntoView();
+ else if(h=='how'){show('home');$('how').scrollIntoView()}
+ else{const c=show('home');if(h=='home')scrollTo({top:0,behavior:c?'instant':'smooth'})}};
+const go=h=>{if(location.hash=='#'+h)route();else location.replace('#'+h)};
+const shut=()=>{stop();go(from=='home'?'picked':'work');const v=document.querySelector('.media video'),b=v.getBoundingClientRect();if(b.width&&b.top<innerHeight&&b.bottom>0)v.play().catch(()=>{})};
+$('plX').onclick=shut;pl.addEventListener('cancel',e=>{e.preventDefault();shut()});pl.addEventListener('click',e=>{if(e.target==pl)shut()});
+$('plP').onclick=()=>go(films[(cur+films.length-1)%films.length].id);$('plN').onclick=()=>go(films[(cur+1)%films.length].id);
+pl.addEventListener('keydown',e=>{if(e.target==plV)return;if(e.key=='ArrowRight')$('plN').click();if(e.key=='ArrowLeft')$('plP').click()});
+addEventListener('hashchange',route);
+document.querySelectorAll('nav a[href="#work"],.open a[href="#work"],.allb').forEach(a=>a.addEventListener('click',()=>filter('all')));
+// same link clicked twice still works
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==location.hash){e.preventDefault();route()}});
+const steps=[['Watch','Claude goes through the reference frame by frame and measures its sound.'],['Take it apart','Every shot and cut gets timed. The one trick that makes people share it gets named.'],null,['Rebuild','A new story on the same structure. Scenes, type, characters and music are all drawn in code.'],['Check','Frames and sound get checked and fixed, then rendered to a finished MP4.']];
+const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/></svg>';
+document.getElementById('steps').innerHTML=steps.map((s,i)=>s?`<li><b>0${i+1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`:`<li class="secret" aria-label="Step ${i+1} is private"><b>0${i+1}</b><div class="vault"><h3 class="sec" aria-hidden="true"><span class="scr" data-n="15"></span></h3><p aria-hidden="true"><span class="scr" data-n="58"></span><br><span class="scr" data-n="41"></span></p><span class="lk">${LOCK} Private</span></div></li>`).join('');
+{const G='ABCDEFGHJKLMNPQRSTUVWXYZabdefghkmnpqrstuvwxyz#%&@$0123456789';const sc=[...document.querySelectorAll('.scr')];
+ const fill=()=>sc.forEach(e=>{const n=+e.dataset.n;let t='';for(let i=0;i<n;i++)t+=(i%6==5&&Math.random()<.7)?' ':G[Math.random()*G.length|0];e.textContent=t});fill();
+ let iv=0;const vault=document.querySelector('.secret');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(e=>{clearInterval(iv);if(e.isIntersecting)iv=setInterval(fill,90)})).observe(vault);}
+const mw=['<b>Motion design</b>','Ads','<b>3D animation</b>','Launch films','<b>Product promos</b>','Story shorts'].map(w=>`<span>${w} /</span>`).join('');
+const mq=document.getElementById('marq');mq.innerHTML=mw+mw+mw;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const dot=document.getElementById('dot'),ring=document.getElementById('ring'),ringT=document.getElementById('ringT');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// cards play a silent preview under the mouse
+if(fine)document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video'),th=v.parentNode;let k=0;
+ c.addEventListener('mouseenter',()=>{ring.classList.add('big');ringT.textContent='Play';if(reduce)return;k=setTimeout(()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>th.classList.add('on')).catch(()=>{})},140)});
+ c.addEventListener('mouseleave',()=>{ring.classList.remove('big');clearTimeout(k);v.pause();th.classList.remove('on')})});
+const so=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('.how li').forEach(el=>so.observe(el));
+
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35});
+const vids=[...document.querySelectorAll('.media video')];vids.forEach(v=>vio.observe(v));
+document.querySelectorAll('.media').forEach(m=>{const v=m.querySelector('video'),b=m.querySelector('.snd');
+ m.addEventListener('click',()=>{vids.forEach(o=>{if(o!==v){o.muted=true;o.nextElementSibling.textContent='Play with sound'}});v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?'Play with sound':'Mute';ringT.textContent=v.muted?'Sound':'Mute'});
+ m.addEventListener('mouseenter',()=>{ring.classList.add('big');ringT.textContent=v.muted?'Sound':'Mute'});
+ m.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+
+let tx=innerWidth/2,ty=innerHeight*.4,mx=tx,my=ty,rx=tx,ry=ty,active=false;
+if(fine&&!reduce)document.body.classList.add('fx');
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;active=true;dot.style.transform=`translate(${tx}px,${ty}px)`});
+
+const cv=document.getElementById('bg'),g=cv.getContext('2d');
+let W=0,H=0,pts=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);pts=[];const s=W<700?30:36;for(let y=s/2;y<H+s;y+=s)for(let x=s/2;x<W+s;x+=s)pts.push([x,y])};
+size();addEventListener('resize',size);
+
+const title=document.getElementById('title'),medias=[...document.querySelectorAll('.media')];
+
+// leaning type: every bold word; letters near the mouse tip away from it
+const words=[];
+const split=el=>{if(el.dataset.split)return;el.dataset.split=1;el.classList.add('lean');const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ for(const n of nodes){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const w=document.createElement('span');w.className='wd';for(const c of p){const ch=document.createElement('span');ch.className='ch';ch.textContent=c;w.append(ch)}f.append(w);words.push({w,c:[...w.children]})});n.replaceWith(f)}};
+document.querySelectorAll('#title,#wtitle,.pick h2,.make h2,.make h3,.card h3,.how h2,.how li h3:not(.sec),.how li b,.end h2,nav b,.ct strong,.marq span b').forEach(split);
+// where each letter sits inside its word, measured with no lean applied
+const measure=()=>{for(const o of words)for(const ch of o.c){ch.style.transform='';ch._k=0}for(const o of words){const wr=o.w.getBoundingClientRect();if(!wr.width)continue;for(const ch of o.c){const r=ch.getBoundingClientRect();ch._ox=r.left+r.width/2-wr.left;ch._oy=r.top+r.height/2-wr.top;ch._r=Math.max(70,r.height*1.6)}}};
+remeasure=()=>requestAnimationFrame(measure);document.fonts.ready.then(measure);addEventListener('resize',measure);setTimeout(measure,1700);
+function lean(){if(!fine||reduce||!active)return;for(const o of words){const b=o.w.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>H)continue;
+ const near=Math.hypot(Math.max(b.left-tx,0,tx-b.right),Math.max(b.top-ty,0,ty-b.bottom))<160;
+ for(const ch of o.c){if(ch._ox==null)continue;let k=0;if(near){const dx=b.left+ch._ox-tx,dy=b.top+ch._oy-ty,d=Math.hypot(dx,dy);k=Math.max(0,1-d/ch._r)**1.4;ch._dx=dx/(d||1);ch._dy=dy/(d||1)}
+  ch._k=(ch._k||0)+(k-(ch._k||0))*.25;const q=ch._k;if(q<.003){if(ch.style.transform)ch.style.transform='';continue}
+  ch.style.transform=`translate(${ch._dx*q*9}px,${ch._dy*q*6}px) rotate(${ch._dx*q*10}deg) scaleY(${1+q*.16})`}}}
+let lastY=scrollY,mOff=0;
+const frame=now=>{const t=now/1000;
+ if(!active){tx=W/2+Math.cos(t*.4)*W*.25;ty=H*.45+Math.sin(t*.55)*H*.2}
+ mx+=(tx-mx)*.12;my+=(ty-my)*.12;rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;
+ ring.style.transform=`translate(${rx}px,${ry}px)`;
+ g.clearRect(0,0,W,H);
+ const glow=g.createRadialGradient(mx,my,0,mx,my,380);glow.addColorStop(0,'rgba(255,45,75,.13)');glow.addColorStop(1,'rgba(255,45,75,0)');g.fillStyle=glow;g.fillRect(0,0,W,H);
+ const R=180;
+ for(const[x,y]of pts){const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy);let px=x,py=y,a=.16,r=1.15;
+  if(d<R){const k=(1-d/R)**2;px+=dx/(d||1)*k*26;py+=dy/(d||1)*k*26;a+=k*.6;r+=k*1.6}
+  g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(px,py,r,0,6.2832);g.fill()}
+ title.style.transform=`translate(${(mx/W-.5)*-16}px,${(my/H-.5)*-10}px)`;
+ // the band only moves when the page scrolls
+ const dy=scrollY-lastY;lastY=scrollY;mOff=(mOff-dy*.6)%(mq.scrollWidth/3);if(mOff>0)mOff-=mq.scrollWidth/3;mq.style.transform=`translateX(${mOff}px)`;
+ for(const m of medias){const b=m.getBoundingClientRect(),c=(b.top+b.height/2-H/2)/H,k=b.width?Math.max(0,1-Math.abs(c)*1.1):0;m.style.transform=`scale(${.86+.14*k}) rotateX(${c*6}deg)`;m.style.opacity=.45+.55*k}
+ lean();requestAnimationFrame(frame)};
+if(reduce){g.fillStyle='rgba(255,255,255,.1)';for(const[x,y]of pts){g.beginPath();g.arc(x,y,1.1,0,6.2832);g.fill()}}
+else requestAnimationFrame(frame);
+route();
+}
+</script>
+</body>
+</html>
