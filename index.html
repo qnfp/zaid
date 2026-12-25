@@ -28,7 +28,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-stretch:112%;font
 main{position:relative;z-index:1}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (hover:hover) and (pointer:fine){body.fx,body.fx a,body.fx button,body.fx video{cursor:none}}
+@media (hover:hover) and (pointer:fine){html,body,dialog{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2v21.5l5-4.8 3.3 7.8 3.9-1.7-3.3-7.6h7z' fill='%23fd0318' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,auto}a,button,.media,.cmp input,.vs input{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M10 4.5a2 2 0 0 1 4 0V13l1-.2a1.9 1.9 0 0 1 2.6 1.1 1.9 1.9 0 0 1 3.2.7 1.9 1.9 0 0 1 3.2 1.5V21c0 4.6-2.6 8-7 8h-1.500c-2.600 0-4.300-1-5.700-3.200L5.700 20.100a2 2 0 0 1 3-2.500L10 19z' fill='%23fd0318' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 3,pointer}}
 .lean .wd{display:inline-block;white-space:nowrap}.lean .ch{display:inline-block;transform-origin:50% 90%;will-change:transform}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -42,7 +42,7 @@ main{position:relative;z-index:1}
 #ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(255,255,255,.5);align-items:center;justify-content:center;font:600 12px "Instrument Sans",sans-serif;color:#fff;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
 #ring.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--acc);border-color:var(--acc)}
 #ring span{opacity:0;transition:opacity .2s}#ring.big span{opacity:1}
-body.fx #dot{display:block}body.fx #ring{display:flex}
+
 </style>
 <div id="dot"></div><div id="ring"><span id="ringT">Sound</span></div>
 
@@ -89,13 +89,26 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 .pr h2{font-size:clamp(34px,5.4vw,72px)}
 .pr .say{font:500 17px/1.5 "Instrument Sans",sans-serif;background:#1a1a1d;border-radius:18px 18px 18px 4px;padding:18px 20px;margin:0}
 .pr .say p{margin:0}.pr .say p+p{margin-top:9px}
-.duo{display:grid;grid-template:"v1 t1 v2" auto "v1 t2 v2" 1fr/minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr);gap:34px 38px;margin-top:52px}
-.duo .v1{grid-area:v1}.duo .v2{grid-area:v2}.duo .t1{grid-area:t1}.duo .t2{grid-area:t2;align-self:end}
-.duo .t2 .say{border-radius:18px 18px 4px 18px}
-.vv{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
-.vv video{width:100%;height:100%;object-fit:cover;display:block}
-.vv button{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:6px;padding:9px 14px;font:500 14px "Instrument Sans",sans-serif;min-height:44px}
-.duo .cap{color:var(--mute);font-size:15px;margin:12px 0 0;max-width:40ch}
+.vsh{font-size:clamp(28px,3.9vw,52px)!important}
+.vs{--b:50%;position:relative;height:min(860px,calc(100svh - 158px));min-height:480px;margin-top:18px;border-radius:14px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y;container-type:size}
+.vs .pane{position:absolute;top:0;bottom:0;overflow:hidden}
+.vs .bad{left:0;width:var(--b)}.vs .good{right:0;width:calc(100% - var(--b))}
+.vs .pane::before{content:"";position:absolute;inset:-60px;background:center/cover;filter:blur(38px) brightness(.36) saturate(1.1)}
+.vs .bad::before{background-image:url(lazy.jpg)}.vs .good::before{background-image:url(bear.jpg)}
+.vs .in{position:absolute;top:14px;bottom:58px;left:50%;width:calc(50cqw - 44px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;z-index:4;pointer-events:none}
+.vs .say{position:relative;width:100%;max-width:600px;background:rgba(10,10,11,.72);border-radius:16px;padding:13px 17px;font-size:15px;line-height:1.42;flex:none}
+.vs .say span{visibility:hidden}.vs .say p{margin:0;position:absolute;left:17px;right:17px;top:13px}
+.vs .say p.on::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--acc);margin-left:2px;vertical-align:-.16em}
+.vs .v{position:relative;flex:none;height:calc(100% - var(--ph,97px) - 12px);aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.vs .v video{width:100%;height:100%;object-fit:cover;display:block}
+.vs .v button{position:absolute;z-index:4;pointer-events:auto;right:9px;bottom:9px;background:rgba(0,0,0,.68);color:#fff;border:0;border-radius:6px;padding:7px 12px;font:500 13px "Instrument Sans",sans-serif;min-height:44px}
+.vs .cut{position:absolute;top:0;bottom:0;left:var(--b);width:3px;margin-left:-1.5px;background:var(--acc);pointer-events:none;z-index:5}
+.vs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3}
+.vs .tr{position:absolute;left:0;right:0;bottom:0;height:58px;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:600;font-size:15px;text-shadow:0 1px 8px #000}
+.vs .tr::before{content:"";position:absolute;left:140px;right:140px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.35);border-radius:2px}
+.vs .kn{position:absolute;top:50%;left:calc(140px + (100% - 280px)*var(--k,.5));width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M18 15l-7 7 7 7M26 15l7 7-7 7' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.vs input:focus-visible~.tr .kn{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){.vs{height:min(690px,calc(100svh - 170px));min-height:500px}.vs .in{width:calc(100cqw - 28px);top:12px}.vs .say{font-size:13.5px;padding:10px 13px}.vs .say p{left:13px;right:13px;top:10px}.vs .tr{padding:0 14px;font-size:13px}.vs .tr::before{left:104px;right:104px}.vs .kn{left:calc(104px + (100% - 208px)*var(--k,.5))}}
 .lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;margin-top:150px}
 .lab .pic{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#000;max-height:82svh;justify-self:start;width:min(100%,61.5svh)}
 .lab .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s}
@@ -115,19 +128,20 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 .cmp .a{clip-path:inset(0 0 0 var(--x,50%))}
 .cmp i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--acc);pointer-events:none}
 .cmp i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M18 15l-7 7 7 7M26 15l7 7-7 7' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E")}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
 .cmp input:focus-visible~i{outline:2px solid #fff;outline-offset:2px}
 .cmp span{position:absolute;bottom:12px;background:rgba(0,0,0,.72);border-radius:5px;padding:4px 10px;font-size:14px;pointer-events:none}.cmp .l{left:12px}.cmp .r{right:12px}
-@media(max-width:900px){.duo{grid-template:"t1" "v1" "t2" "v2"/minmax(0,1fr);gap:20px}.duo .t2{margin-top:56px}.duo .vv{width:min(100%,420px)}.lab{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:110px}.lab .txt{display:contents}.lab h2{order:0}.lab .in{order:1;margin:0}.lab .pic{order:2;width:min(100%,38svh);max-height:none}.lab .lines{order:3}.lab .all{order:4;margin:0;justify-self:start}.back{margin-top:110px}.back .top{grid-template-columns:minmax(0,1fr)}.cmp{aspect-ratio:1098/640}}
-@media(max-width:600px){.pr{padding-top:76px}.pr h2 br{display:none}.cmp{aspect-ratio:732/640}}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:110px}.lab .txt{display:contents}.lab h2{order:0}.lab .in{order:1;margin:0}.lab .pic{order:2;width:min(100%,38svh);max-height:none}.lab .lines{order:3}.lab .all{order:4;margin:0;justify-self:start}.back{margin-top:110px}.back .top{grid-template-columns:minmax(0,1fr)}.cmp{aspect-ratio:1098/640}}
+@media(max-width:600px){.pr{padding-top:76px}.cmp{aspect-ratio:732/640}}
 </style>
 <section class="pr" id="prompt"><div class="wrap">
- <h2 class="rv">Same bear. Same AI. <br>Different prompt.</h2>
- <div class="duo">
-  <div class="t1"><div class="say"><p>make me a video about the bear that joined the army</p></div><p class="cap">One line, first try, nothing changed. The shells ended up in his mouth.</p></div>
-  <div class="vv v1"><video src="lazy.mp4" poster="lazy.jpg" muted loop playsinline preload="none" aria-label="The video a one-line prompt made"></video><button type="button">Play with sound</button></div>
-  <div class="t2"><div class="say"><p>Wojtek, the bear who became a soldier. True story, about a minute, vertical.</p><p>3D characters that look hand drawn. Round white heads, stick legs, ink outlines.</p><p>Open on the joke: a bear cub jumping for joy next to a soldier who is not impressed.</p><p>Fill every place. Truck, palms, tents, a fire. No empty ground.</p><p>Low desert sun, long shadows, camera at chest height.</p><p>Nobody walks through anything.</p></div><p class="cap">My brief, shortened. Then notes, until it was right.</p></div>
-  <div class="vv v2"><video src="bear.mp4" poster="bear.jpg" muted loop playsinline preload="none" aria-label="Wojtek the soldier bear, made from a full brief"></video><button type="button">Play with sound</button></div>
+ <h2 class="vsh">Same bear. Same AI. Different prompt.</h2>
+ <div class="vs" id="vs">
+  <div class="pane bad"><div class="in"><div class="say"><span aria-hidden="true">make me a video about the bear that joined the army</span><p>make me a video about the bear that joined the army</p></div><div class="v"><video src="lazy.mp4" poster="lazy.jpg" muted loop playsinline preload="none" aria-label="The video a one-line prompt made"></video><button type="button">Sound</button></div></div></div>
+  <div class="pane good"><div class="in"><div class="say"><span aria-hidden="true">Wojtek, the bear who became a soldier. True story. 3D characters that look hand drawn: round white heads, stick legs, ink outlines. Open on the joke: a cub jumping for joy next to a soldier who is not impressed. Fill every place. Low desert sun, long shadows, camera at chest height.</span><p>Wojtek, the bear who became a soldier. True story. 3D characters that look hand drawn: round white heads, stick legs, ink outlines. Open on the joke: a cub jumping for joy next to a soldier who is not impressed. Fill every place. Low desert sun, long shadows, camera at chest height.</p></div><div class="v"><video src="bear.mp4" poster="bear.jpg" muted loop playsinline preload="none" aria-label="Wojtek the soldier bear, made from a full brief"></video><button type="button">Sound</button></div></div></div>
+  <i class="cut"></i>
+  <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Slide left for the one-line prompt, right for my prompt">
+  <div class="tr"><span>One line</span><span>My prompt</span><i class="kn"></i></div>
  </div>
 
  <div class="lab" id="lab">
@@ -145,7 +159,7 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 <style>
 .pick{padding:100px 0 40px}
 .pick h2,.make h2{font-size:clamp(34px,5.4vw,72px);max-width:14ch}
-.media{position:relative;border-radius:10px;overflow:hidden;transform-origin:center;will-change:transform;background:#000;cursor:pointer;margin-top:44px;aspect-ratio:16/9}
+.media{position:relative;border-radius:10px;overflow:hidden;transform-origin:center;will-change:transform;background:#000;margin-top:44px;aspect-ratio:16/9}
 .media video{display:block;width:100%;height:100%;object-fit:cover}
 .media .snd{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:6px;padding:9px 14px;font:500 14px "Instrument Sans",sans-serif;min-height:44px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px;margin-top:44px}
@@ -258,7 +272,7 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
  <p class="rv">Script, motion, sound and the final file, ready to post.</p>
  <div class="ct rv">
   <div><div><span class="lb">Email</span><strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zaidbusiness.up@gmail.com" target="_blank" rel="noopener">zaidbusiness.up@gmail.com</a></strong></div><div class="bt"><a class="op" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zaidbusiness.up@gmail.com" target="_blank" rel="noopener">Write email</a><button type="button" data-copy="zaidbusiness.up@gmail.com">Copy</button></div></div>
-  <div><div><span class="lb">Discord</span><strong><a href="https://discord.com/users/1552038413610393630" target="_blank" rel="noopener">troad.</a></strong></div><div class="bt"><a class="op" href="https://discord.com/users/1552038413610393630" target="_blank" rel="noopener">Open profile</a><button type="button" data-copy="troad.">Copy</button></div></div>
+  <div><div><span class="lb">Discord</span><strong>zaid.me</strong></div><div class="bt"><button type="button" data-copy="zaid.me">Copy</button></div></div>
  </div>
  <div class="fin"><span class="fz"><svg viewBox="0 0 482 346" aria-hidden="true"><path fill="currentColor" d="M117 23 482 0 230 240 449 210 375 325 0 346 242 103 52 123Z"/></svg></span><span>© 2026 Zaid</span></div>
 </div></section>
@@ -267,7 +281,7 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 <style>
 #pl{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;background:#111113;color:var(--ink);padding:0;overflow:auto}
 #pl::backdrop{background:rgba(0,0,0,.86)}
-body.fx #pl,body.fx #pl *{cursor:auto}body.fx #pl button,body.fx #pl a{cursor:pointer}
+
 #pl video{display:block;width:100%;max-height:66dvh;background:#000}
 #pl .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;padding:24px 28px 28px}
 #pl h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}#pl p{margin:0;color:var(--mute);max-width:56ch}
@@ -330,8 +344,8 @@ $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fi
 $('makes').addEventListener('click',e=>{const a=e.target.closest('a');if(a)filter(a.dataset.f)});
 // two views and a player, all driven by the address: #home, #work, #how, #contact, or a video's own name
 const pl=$('pl'),plV=$('plV');let view='home',from='work',cur=0,remeasure=()=>{};
-const show=v=>{if(v==view)return false;view=v;$('home').hidden=v!='home';$('workpage').hidden=v!='work';document.querySelectorAll('.media video,.vv video').forEach(x=>x.pause());remeasure();return true};
-const play=i=>{cur=(i+films.length)%films.length;const f=films[cur];plV.poster=f.poster;plV.src=f.src;$('plT').textContent=f.t;$('plD').textContent=f.d;$('plK').innerHTML=f.k.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');document.querySelectorAll('.media video,.vv video').forEach(x=>{x.muted=true;x.pause()});if(!pl.open)pl.showModal();pl.scrollTop=0;plV.play().catch(()=>{})};
+const show=v=>{if(v==view)return false;view=v;$('home').hidden=v!='home';$('workpage').hidden=v!='work';document.querySelectorAll('.media video,.vs video').forEach(x=>x.pause());remeasure();return true};
+const play=i=>{cur=(i+films.length)%films.length;const f=films[cur];plV.poster=f.poster;plV.src=f.src;$('plT').textContent=f.t;$('plD').textContent=f.d;$('plK').innerHTML=f.k.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');document.querySelectorAll('.media video,.vs video').forEach(x=>{x.muted=true;x.pause()});if(!pl.open)pl.showModal();pl.scrollTop=0;plV.play().catch(()=>{})};
 const stop=()=>{plV.pause();plV.removeAttribute('src');plV.load();if(pl.open)pl.close()};
 const route=()=>{const h=location.hash.slice(1),i=films.findIndex(f=>f.id==h);if(i>=0){if(!pl.open&&view=='home'&&!route.used)show('work');route.used=1;from=view;play(i);return}
  route.used=1;if(pl.open)stop();
@@ -379,8 +393,18 @@ document.querySelectorAll('.media').forEach(m=>{const v=m.querySelector('video')
  m.addEventListener('mouseleave',()=>ring.classList.remove('big'));
 });
 // the two bears: silent while on screen, sound on one at a time
-const vv=[...document.querySelectorAll('.vv')];vv.forEach(m=>{const v=m.querySelector('video'),b=m.querySelector('button');vio.observe(v);v.addEventListener('volumechange',()=>b.textContent=v.muted?'Play with sound':'Mute');
- b.addEventListener('click',()=>{const on=v.muted;document.querySelectorAll('.media video,.vv video').forEach(o=>{if(o!==v&&!o.muted){o.muted=true;if(o.nextElementSibling)o.nextElementSibling.textContent='Play with sound'}});v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}})});
+const vv=[...document.querySelectorAll('.vs .v')];vv.forEach(m=>{const v=m.querySelector('video'),b=m.querySelector('button');vio.observe(v);v.addEventListener('volumechange',()=>b.textContent=v.muted?'Sound':'Mute');
+ b.addEventListener('click',()=>{const on=v.muted;document.querySelectorAll('.media video,.vs video').forEach(o=>{if(o!==v&&!o.muted){o.muted=true;if(o.nextElementSibling)o.nextElementSibling.textContent=o.closest('.vs')?'Sound':'Play with sound'}});v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}})});
+// slide left: the one-line video takes the box and its prompt types itself. slide right: mine
+{const vs=document.getElementById('vs'),inp=vs.querySelector('input'),wide=matchMedia('(min-width:761px)'),P=[...vs.querySelectorAll('.pane')].map(e=>({e,p:e.querySelector('p'),t:e.querySelector('p').textContent,n:-1}));let touched=false;
+ const put=x=>{x=Math.max(0,Math.min(100,+x));inp.value=x;const k=x/100,bad=1-k;vs.style.setProperty('--k',k);vs.style.setProperty('--b',bad*100+'%');
+  P.forEach((o,i)=>{const sh=i?k:bad,a=wide.matches?(sh-.18)/.27:(sh-.38)/.26,n=Math.round(o.t.length*Math.max(0,Math.min(1,a)));if(n!=o.n){o.n=n;o.p.textContent=o.t.slice(0,n);o.p.classList.toggle('on',n>0&&n<o.t.length)}o.e.inert=sh<.3})};
+ inp.addEventListener('input',()=>{touched=true;put(inp.value)});inp.addEventListener('pointerdown',()=>touched=true);wide.addEventListener('change',()=>{P.forEach(o=>o.n=-1);put(inp.value)});
+ const fit=()=>vs.style.setProperty('--ph',Math.max(...[...vs.querySelectorAll('.say')].map(e=>e.offsetHeight))+'px');fit();document.fonts.ready.then(fit);addEventListener('resize',fit);
+ put(wide.matches||reduce?50:80);
+ // one slow sweep the first time, so people see that it slides
+ if(!reduce)new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting)return;ob.disconnect();const K=wide.matches?[[0,50],[.9,50],[2.1,14],[3.1,14],[4.7,86],[5.9,86],[7,50]]:[[0,80],[.8,80],[2,14],[3.2,14],[4.8,86]],t0=performance.now();
+  const go=n=>{if(touched)return;const t=(n-t0)/1000;let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const a=K[i],b=K[i+1];if(!b){put(a[1]);return}const q=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),e=q<.5?4*q*q*q:1-(-2*q+2)**3/2;put(a[1]+(b[1]-a[1])*e);requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.6}).observe(vs)}
 // take a line out: 16 pictures of one scene, one for every mix of lines (bit 0 world, 1 light, 2 acting, 3 camera)
 {const L=[[0,'Fill the camp. Truck, palms, tents, a fire.'],[2,'The bear parties. The soldier is not impressed.'],[1,'Low desert sun, long shadows.'],[3,'Camera close, at chest height.']],box=document.getElementById('lines'),A=document.getElementById('labA'),B=document.getElementById('labB'),all=document.getElementById('labAll');let m=15,top=A,n=0;
  box.innerHTML=L.map(([b,t])=>`<button type="button" data-b="${b}" aria-pressed="true"><span><q>${t}</q></span><small>Take it out</small></button>`).join('');
