@@ -412,7 +412,7 @@ const vv=[...document.querySelectorAll('.vs .v')];vv.forEach(m=>{const v=m.query
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(m^1<<b.dataset.b)});all.addEventListener('click',()=>set(m?0:15));
  new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();for(let i=0;i<16;i++)new Image().src=`p${i}.webp`}},{rootMargin:'400px'}).observe(box)}
 {const c=document.getElementById('cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--x',e.target.value+'%'))}
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch{const x=document.createElement('textarea');x.value=b.dataset.copy;x.style.cssText='position:fixed;opacity:0';b.after(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}b.textContent=ok?'Copied':'Select and copy'setTimeout(()=>b.textContent='Copy',1600)}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch{const x=document.createElement('textarea');x.value=b.dataset.copy;x.style.cssText='position:fixed;opacity:0';b.after(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>b.textContent='Copy',1600)}));
 
 let tx=innerWidth/2,ty=innerHeight*.4,mx=tx,my=ty,rx=tx,ry=ty,active=false;
 if(fine&&!reduce)document.body.classList.add('fx');
