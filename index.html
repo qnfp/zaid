@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="canonical" href="https://zaid.wtf/">
 <meta property="og:title" content="Zaid, prompt engineer for video"><meta property="og:description" content="Motion design, launch films and short 3D stories. Open for hire.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://zaid.wtf/"><meta property="og:image" content="https://zaid.wtf/showreel.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zaid.wtf/"><meta property="og:image" content="https://zaid.wtf/same.jpg"><meta name="twitter:card" content="summary_large_image">
 
-<meta name="claude:search" content="A dark motion design portfolio site with two views: a home page with a hero, a 26 second showreel that plays at the top, three picked videos, what gets made and a short process, and an All work page with every video in a filterable grid that opens in a full player. Dots in the background bend around the mouse and headlines lean away from it. Contact by email or Discord. Like a motion designer's showreel site.">
+<meta name="claude:search" content="A dark motion design portfolio site with two views: a home page with a hero, a 24 second film that plays at the top, three picked videos, what gets made and a short process, and an All work page with every video in a filterable grid that opens in a full player. Dots in the background bend around the mouse and headlines lean away from it. Contact by email or Discord. Like a motion designer's showreel site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,7 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 <header class="hero"><div class="wrap">
  <h1 id="title"><span class="w"><span style="animation-delay:0.05s">Prompt</span></span> <span class="w"><span style="animation-delay:0.13s">engineer.</span></span> <br><span class="w"><span style="animation-delay:0.21s">Words</span></span> <span class="w"><span style="animation-delay:0.29s">in,</span></span> <span class="w"><span style="animation-delay:0.37s">videos</span></span> <span class="w"><span style="animation-delay:0.45s">out.</span></span></h1>
  <div class="stagebox" id="reel">
-  <div class="media"><video src="showreel.mp4" poster="showreel.jpg" muted loop playsinline autoplay preload="auto" aria-label="Zaid's showreel: Nobody filmed this"></video><button class="snd" type="button">Play with sound</button></div>
+  <div class="media"><video src="same.mp4" poster="same.jpg?v=2" muted loop playsinline autoplay preload="auto" aria-label="Zaid's main video: Same AI, different prompt"></video><button class="snd" type="button">Play with sound</button></div>
   <div><p class="rv">I write the prompt. Claude writes the code that draws every frame. What you get depends on the prompt.</p><div class="open rv"><b>Open for hire.</b> Ads, launch films and motion design for brands and creators. <a href="#work"><span>See all <span class="cnt"></span> videos</span></a><a href="#contact" class="gh">Hire me</a></div></div>
  </div>
 </div></header>
@@ -297,8 +297,8 @@ nav a.hire{background:var(--acc);font-weight:600;text-shadow:none;margin-left:6p
 <script>
 {
 const films=[
+ {id:'same-ai-different-prompt',c:'motion',src:'same.mp4',poster:'same.jpg?v=2',t:'Same AI, different prompt',d:'One lazy line gets a clip-art bear. Then the prompt gets written line by line, and the scene builds itself.',s:'24 s',k:[['Type','Motion design'],['Built in','3D, code'],['Format','16:9, 24 s']]},
  {id:'nobody-filmed-this',c:'promo motion',src:'showreel.mp4',poster:'showreel.jpg',t:'Nobody filmed this',d:'My showreel. It starts with a sentence, someone hits enter, and the whole wall of videos comes to life.',s:'26 s',k:[['Type','Showreel'],['Made for','Zaid'],['Built in','3D, code'],['Format','16:9, 26 s']]},
- {id:'same-ai-different-prompt',c:'motion',src:'same.mp4',poster:'same.jpg',t:'Same AI, different prompt',d:'One lazy line gets a clip-art bear. Then the prompt gets written line by line, and the scene builds itself.',s:'24 s',k:[['Type','Motion design'],['Built in','3D, code'],['Format','16:9, 24 s']]},
  {id:'last-train-on-the-moon',c:'story',src:'moon.mp4',poster:'moon.jpg',t:'The last train on the Moon',d:'It has run every night. This year it carried zero passengers. The driver takes it out one last time.',s:'53 s',k:[['Type','3D short film'],['Built in','3D, code'],['Format','16:9, 53 s']]},
  {id:'same-bus',c:'promo story',src:'bus.mp4',poster:'bus.jpg',t:'Spotify promotion: Same bus',d:'7:42, same grey bus. Everyone puts their music on, and every seat turns into a different world.',s:'30 s',k:[['Type','3D comedy promotion'],['Brand','Spotify, fan concept, not official'],['Built in','3D, code'],['Format','16:9, 30 s']]},
  {id:'day-365',c:'promo story',src:'snail.mp4',poster:'snail.jpg',t:'Duolingo promotion: Day 365',d:'A tiny snail races a giant rocket. The rocket is faster. The snail shows up every day.',s:'29 s',k:[['Type','3D comedy promotion'],['Brand','Duolingo, fan concept, not official'],['Built in','3D, code, AI voices'],['Format','16:9, 29 s']]},
