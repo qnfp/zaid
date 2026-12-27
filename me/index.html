@@ -40,7 +40,7 @@ article h2{font-size:21px;margin:12px 0 10px}
 </div>
 <script>
 {
-const H={"n": 1000000, "s": "NHgHKmsSlZneGeroSNqJaw==", "i": "v68Tq+WSFW3u/avp", "k": "jvc2Ria1OCE9cn57tW14ftE7SoLSXCpNlS763sTT6ZP6LissUI/UmQmeeWAKO5IV", "d": "97d0bc50cd2b.bin"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H={"n": 1000000, "s": "uo82jk8jdd4SB3ghz8w/gA==", "i": "jTd/ui5i7wQct+1+", "k": "zG3XKdoJh2+qbbuQwfOe5NZixTu69VHV1Z+bgqbaTrd/iPabN213sL5A6+iJG3Dv", "d": "7d074c9951b6.bin"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let key=null;
 const open_=async(name,say)=>{const r=await fetch(name);if(!r.ok)throw new Error('load');const n=+r.headers.get('content-length')||0,g=r.body.getReader(),P=[];let t=0;for(;;){const{done,value}=await g.read();if(done)break;P.push(value);t+=value.length;if(say&&n)say(Math.min(99,Math.round(t/n*100)))}
  const b=new Uint8Array(t);let o=0;for(const p of P){b.set(p,o);o+=p.length}return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
